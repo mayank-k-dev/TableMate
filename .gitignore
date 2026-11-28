@@ -1,0 +1,89 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Angular build and cache
+.angular/
+**/.angular/
+dist/
+**/dist/
+tmp/
+out-tsc/
+.nx/
+.sass-cache/
+*.tsbuildinfo
+
+# Maven & Java build outputs
+target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+!.mvn/wrapper/maven-wrapper.jar
+
+# Local Spring Boot secrets & overrides
+application-local.properties
+**/application-local.properties
+application-local.yml
+**/application-local.yml
+application-local.yaml
+**/application-local.yaml
+application-secret*.properties
+!**/application-local.properties.example
+
+# Environment files & local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+
+# Logs & debug output
+*.log
+logs/
+**/logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Coverage & test output
+coverage/
+**/coverage/
+
+# IDE & editor files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+*.sublime-project
+*.sublime-workspace
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~

@@ -1,0 +1,19 @@
+{
+ "info":{"name":"Restaurant Management System API","_postman_id":"7d90b3f0-5eaf-4e8e-9e6a-restaurant-demo","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+ "variable":[{"key":"baseUrl","value":"http://localhost:8080"},{"key":"customerId","value":"1"},{"key":"tableId","value":"1"},{"key":"reservationId","value":"1"}],
+ "item":[
+  {"name":"Health","request":{"method":"GET","url":"{{baseUrl}}/api/health"}},
+  {"name":"Customers","item":[
+   {"name":"Create customer","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{"customerName":"Rahul Sharma","phone":"9876543210","email":"rahul@example.com","notes":"Window seating"}"},"url":"{{baseUrl}}/api/customers"}},
+   {"name":"List customers","request":{"method":"GET","url":"{{baseUrl}}/api/customers"}},
+   {"name":"Get customer","request":{"method":"GET","url":"{{baseUrl}}/api/customers/{{customerId}}"}},
+   {"name":"Update customer","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{"customerName":"Rahul Sharma Updated","phone":"9876543210","email":"rahul@example.com","notes":"Updated note"}"},"url":"{{baseUrl}}/api/customers/{{customerId}}"}},
+   {"name":"Delete customer","request":{"method":"DELETE","url":"{{baseUrl}}/api/customers/{{customerId}}"}}
+  ]},
+  {"name":"Menu categories","item":[{"name":"List categories","request":{"method":"GET","url":"{{baseUrl}}/api/menu-categories"}},{"name":"Create category","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{"categoryName":"Starters","description":"Small plates","active":true}"},"url":"{{baseUrl}}/api/menu-categories"}}]},
+  {"name":"Menu items","item":[{"name":"List items","request":{"method":"GET","url":"{{baseUrl}}/api/menu-items"}},{"name":"Create item (replace categoryId)","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{"itemCode":"ST-001","itemName":"Paneer Tikka","category":{"categoryId":1},"price":249.00,"dietaryLabel":"VEG","availabilityStatus":true}"},"url":"{{baseUrl}}/api/menu-items"}}]},
+  {"name":"Dining tables","item":[{"name":"List tables","request":{"method":"GET","url":"{{baseUrl}}/api/dining-tables"}},{"name":"Create table","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{"tableNumber":"T1","seatingCapacity":4,"sectionName":"Indoor","tableStatus":"ACTIVE"}"},"url":"{{baseUrl}}/api/dining-tables"}}]},
+  {"name":"Reservations","item":[{"name":"Check availability","request":{"method":"GET","url":"{{baseUrl}}/api/reservations/availability?date=2026-11-28&startTime=19:00&endTime=20:00&guestCount=2"}},{"name":"List reservations","request":{"method":"GET","url":"{{baseUrl}}/api/reservations"}},{"name":"Create reservation (replace IDs)","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{"customer":{"customerId":1},"diningTable":{"tableId":1},"reservationDate":"2026-11-28","startTime":"19:00:00","endTime":"20:00:00","guestCount":2,"status":"CONFIRMED","specialRequest":"Window seat"}"},"url":"{{baseUrl}}/api/reservations"}},{"name":"Cancel reservation","request":{"method":"PATCH","url":"{{baseUrl}}/api/reservations/{{reservationId}}/status?status=CANCELLED"}}]},
+  {"name":"Dashboard summary","request":{"method":"GET","url":"{{baseUrl}}/api/dashboard/summary"}}
+ ]
+}
