@@ -115,7 +115,8 @@ illustrates the database structure of TableMate,
 including its five main entities, primary keys,
 foreign keys, and one-to-many relationships.
 
-![TableMate ER Diagram](diagrams/tablemate_er_diagram.png)
+<img width="866" height="751" alt="tablemate_er_diagram" src="https://github.com/user-attachments/assets/13ed2926-95cb-4f4b-8156-e8415e0c2509" />
+
 
 8. REST API Endpoints
 
