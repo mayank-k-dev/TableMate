@@ -108,6 +108,15 @@ Entity Relationships
 
 Primary keys and foreign keys maintain relational integrity between the tables.
 
+## Database ER Diagram
+
+The following Entity Relationship (ER) diagram
+illustrates the database structure of TableMate,
+including its five main entities, primary keys,
+foreign keys, and one-to-many relationships.
+
+![TableMate ER Diagram](diagrams/tablemate_er_diagram.png)
+
 8. REST API Endpoints
 
 The backend exposes REST APIs for the five main resources.
