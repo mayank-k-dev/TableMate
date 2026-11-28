@@ -203,9 +203,17 @@ The application was tested using Postman, Angular UI interactions, and MySQL Wor
 API Testing
 
 * GET – Retrieve records.
+  <img width="1920" height="1080" alt="Screenshot 2026-11-28 204802" src="https://github.com/user-attachments/assets/1a312c23-8ac6-43e9-b523-b1590ff93cb3" />
+
 * POST – Create records.
+  <img width="1920" height="1080" alt="Screenshot 2026-11-28 205723" src="https://github.com/user-attachments/assets/ff191ce9-7dff-4a09-8c9d-4bf68d2beffd" />
+
 * PUT – Update records.
+  <img width="1920" height="1080" alt="Screenshot 2026-11-28 210123" src="https://github.com/user-attachments/assets/819fa9dc-709f-4337-bafe-b3fdc674eecd" />
+
 * DELETE – Delete permitted records.
+  <img width="1920" height="1080" alt="Screenshot 2026-11-28 210210" src="https://github.com/user-attachments/assets/fc1f8617-b144-43f1-b748-1f0d9fec39ee" />
+
 
 Functional Testing
 
