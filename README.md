@@ -1,76 +1,273 @@
-# Restaurant Table Reservation and Menu Management System
+🍽️ TableMate – Restaurant Table Reservation and Menu Management System
 
-A full-stack academic project built with Angular, Spring Boot and MySQL, following the L&T activity brief.
+A full-stack web application developed to simplify restaurant operations through menu management, dining table management, customer management, and restaurant table reservations.
 
-## Features
-- Dashboard with daily reservations and table occupancy
-- CRUD for MenuCategory, MenuItem, DiningTable, Customer and Reservation
-- Search/filter lists in the Angular UI
-- Reservation availability checking, seating-capacity validation and overlap prevention
-- Cancellation by status (cancelled reservations remain in history)
-- REST API with validation and meaningful HTTP status codes
-- MySQL persistence, Postman collection and SQL sample data
+Domain: Food Service / Hospitality
 
-## Stack
-- Angular 21.2 / TypeScript / standalone components / Router / HttpClient / Reactive Forms
-- Java 17+ / Spring Boot 3.5.16 / Spring Data JPA / Bean Validation
-- MySQL 8+
+⸻
 
-## Prerequisites
-Install JDK 17+, Maven 3.6.3+, Node.js 22.12+ and MySQL 8+. Angular 21 supports Node.js 20.19+, 22.12+ or 24; see https://angular.dev/reference/versions.
+1. Project Overview
 
-## 1. Database
-1. Start MySQL.
-2. Run `database/schema.sql` in MySQL Workbench.
-3. Update `restaurant-backend/src/main/resources/application.properties` with your MySQL username/password. Prefer environment variables for credentials.
-4. Optional: run `database/sample-data.sql` after the backend creates the tables, or use the app to create records.
+TableMate is a restaurant operations management system designed to maintain menu categories, menu items, dining tables, customer information, and table reservations through a centralized web application.
 
-## 2. Backend
-```bash
+The system replaces manual reservation registers and disconnected restaurant records with a digital platform that provides organized data management, reservation tracking, and table availability monitoring.
+
+The application uses Angular for the frontend, Java Spring Boot for backend REST APIs, and MySQL for persistent data storage.
+
+2. Problem Statement
+
+Restaurants often coordinate table bookings, menu availability, and customer information using calls and paper-based records.
+
+This can result in:
+
+* Scheduling conflicts and overlapping reservations.
+* Difficulty tracking table availability.
+* Inconsistent menu and customer records.
+* Manual effort in managing reservations and restaurant operations.
+
+TableMate addresses these challenges through a centralized restaurant management application.
+
+3. Proposed Solution
+
+The proposed system provides a web-based platform to:
+
+* Manage restaurant menu categories and menu items.
+* Maintain dining table information and seating capacity.
+* Store and manage customer details.
+* Create, update, view, and cancel table reservations.
+* Check reservation time-slot conflicts.
+* Monitor table availability and reservation status.
+
+Project scope: The application focuses on restaurant reservations and menu management. Online ordering, payment processing, and delivery integration are excluded.
+
+4. Key Features and Modules
+
+Module	Functionality
+Dashboard	Overview of restaurant operations and reservations
+Menu Categories	Create, view, update, and delete categories
+Menu Items	Manage item codes, names, prices, categories, and availability
+Dining Tables	Manage table details, seating capacity, and status
+Customers	Maintain customer information
+Reservations	Manage bookings, reservation time slots, guest details, and status
+
+Reservation Management
+
+The reservation module supports:
+
+* Creating and viewing reservations.
+* Updating reservation details.
+* Cancelling or changing reservation status.
+* Checking overlapping reservation time intervals.
+* Validating guest count against table capacity.
+
+5. Technology Stack
+
+Layer	Technologies
+Frontend	Angular, TypeScript, HTML, CSS
+Backend	Java, Spring Boot
+API Communication	REST APIs, JSON, HTTP
+Database	MySQL
+ORM / Persistence	Spring Data JPA, Hibernate
+Build Tool	Maven
+API Testing	Postman
+Database Management	MySQL Workbench
+Version Control	Git and GitHub
+
+6. System Architecture
+
+The application follows a three-tier architecture.
+
+1. Presentation Layer: Angular components, routing, forms, and HttpClient services.
+2. Application Layer: Spring Boot REST controllers, service classes, and repository interfaces.
+3. Database Layer: MySQL relational database with primary-key and foreign-key relationships.
+
+Application Flow
+
+Angular Frontend → Spring Boot REST API → Service Layer → Repository Layer → MySQL Database
+
+The backend returns JSON responses to the Angular frontend.
+
+7. Database Design
+
+The application uses the following five main entities:
+
+Entity / Table	Purpose
+menu_category	Stores menu category information
+menu_item	Stores menu items and their category relationship
+dining_table	Stores dining table details and capacity
+customer	Stores customer information
+reservation	Stores table reservation details and relationships
+
+Entity Relationships
+
+* One menu category can contain multiple menu items.
+* Each menu item belongs to one menu category.
+* One dining table can have multiple reservations at different times.
+* One customer can make multiple reservations.
+* Each reservation is associated with a customer and a dining table.
+
+Primary keys and foreign keys maintain relational integrity between the tables.
+
+8. REST API Endpoints
+
+The backend exposes REST APIs for the five main resources.
+
+Resource	Endpoint
+Menu Categories	/api/menu-categories
+Menu Items	/api/menu-items
+Dining Tables	/api/dining-tables
+Customers	/api/customers
+Reservations	/api/reservations
+
+The API supports the applicable CRUD operations:
+
+HTTP Method	Operation
+GET	Retrieve records
+POST	Create a new record
+PUT	Update an existing record
+DELETE	Delete a permitted record
+
+Example local API endpoint:
+
+http://localhost:8080/api/menu-items
+
+9. Installation and Execution
+
+Prerequisites
+
+Install the following before running the application:
+
+* Java Development Kit (JDK)
+* Apache Maven
+* Node.js and npm
+* Angular CLI
+* MySQL Server
+* MySQL Workbench
+
+Step 1: Clone the Repository
+
+git clone https://github.com/mayank-k-dev/TableMate.git
+cd TableMate
+
+Step 2: Configure the Database
+
+1. Start MySQL Server.
+2. Create the database:
+
+CREATE DATABASE restaurant_db;
+
+3. Execute the SQL schema and sample-data scripts provided in the database folder.
+4. Configure the database connection in the backend’s application.properties file.
+
+Use your own local database credentials. Do not commit passwords or other secrets to GitHub.
+
+Step 3: Run the Spring Boot Backend
+
+Open a terminal:
+
 cd restaurant-backend
 mvn spring-boot:run
-```
-Backend: http://localhost:8080
-Health: http://localhost:8080/api/health
 
-## 3. Frontend
-In a second terminal:
-```bash
+The backend runs at:
+
+http://localhost:8080
+
+If Maven is not configured in PATH, use the Maven installation’s full executable path.
+
+Step 4: Run the Angular Frontend
+
+Open another terminal:
+
 cd restaurant-frontend
 npm install
-npm start
-```
-Frontend: http://localhost:4200
+ng serve
 
-If you prefer Angular CLI: `npm install -g @angular/cli` then `ng serve`.
+Open the application in your browser:
 
-## 4. Demo workflow
-1. Create a menu category and menu items.
-2. Create dining tables with capacities and sections.
-3. Register a customer.
-4. Open Reservations, choose date/time/guest count and click Check availability.
-5. Choose an available table and create the reservation.
-6. Try a second overlapping booking for the same table: the backend should reject it with HTTP 409.
-7. Cancel the reservation; it should no longer block availability.
+http://localhost:4200
 
-## REST API overview
-- `/api/menu-categories`
-- `/api/menu-items`
-- `/api/dining-tables`
-- `/api/customers`
-- `/api/reservations`
-- `GET /api/reservations/availability?date=2026-11-28&startTime=19:00&endTime=20:00&guestCount=2`
-- `PATCH /api/reservations/{id}/status?status=CANCELLED`
-- `GET /api/dashboard/summary`
+10. Testing and Validation
 
-Each main resource supports GET list, GET by ID, POST, PUT and DELETE. For menu categories/items/tables/customers, DELETE removes the record if no protected relationship prevents it. Reservations use status-based cancellation; DELETE is intentionally not exposed for reservations.
+The application was tested using Postman, Angular UI interactions, and MySQL Workbench.
 
-## Important notes
-- The five persistent business entities are MenuCategory, MenuItem, DiningTable, Customer and Reservation.
-- Reservation overlap uses half-open intervals: an existing booking ending at 20:00 does not conflict with a new booking beginning at 20:00.
-- Only CONFIRMED and CHECKED_IN reservations block availability. CANCELLED and COMPLETED do not.
-- This is an academic demo. Authentication/authorization and production deployment are outside the supplied project scope.
-- Do not commit database passwords. Change the local credentials before running.
+API Testing
 
-## Submission evidence
-Capture the eight screenshots required by the L&T brief and save them under `screenshots/`: setup, dashboard, create, read/list, update, delete/status, Postman API and MySQL database evidence. The folder contains a checklist file to guide capture.
+* GET – Retrieve records.
+* POST – Create records.
+* PUT – Update records.
+* DELETE – Delete permitted records.
+
+Functional Testing
+
+* Creating and editing menu categories and menu items.
+* Managing dining tables and seating capacity.
+* Creating and updating customer records.
+* Creating and cancelling reservations.
+* Checking reservation time-slot conflicts.
+* Validating reservation guest count against table capacity.
+
+Database Verification
+
+MySQL Workbench was used to verify:
+
+* Record insertion.
+* Updated field values.
+* Record deletion or status changes.
+* Table relationships and stored data.
+
+11. Project Screenshots
+
+Screenshots demonstrating the application and its implementation are available in the screenshots folder.
+
+Suggested evidence:
+
+1. Project setup and folder structure.
+2. Angular dashboard and navigation.
+3. Create operation.
+4. Read/list operation.
+5. Update operation.
+6. Delete or status-change operation.
+7. Postman API request and response.
+8. MySQL database tables and sample records.
+
+12. Repository Structure
+
+TableMate/
+│
+├── database/
+│   └── SQL schema and sample data
+│
+├── postman/
+│   └── Postman collection
+│
+├── restaurant-backend/
+│   ├── src/
+│   └── pom.xml
+│
+├── restaurant-frontend/
+│   ├── src/
+│   └── package.json
+│
+├── screenshots/
+│   └── Project screenshots
+│
+├── README.md
+├── START_HERE_WINDOWS.md
+└── .gitignore
+
+13. Future Enhancements
+
+* Role-based access for administrators and restaurant staff.
+* Email or SMS reservation notifications.
+* Advanced reservation analytics and reporting.
+* Improved table availability visualization.
+
+14. Conclusion
+
+TableMate provides a centralized solution for restaurant table reservation and menu management. By integrating Angular, Spring Boot, and MySQL, the application demonstrates full-stack development, REST API integration, relational database management, and CRUD operations.
+
+⸻
+
+Developed as part of the L&T EduTech Full Stack Web Development Project.
+
+GitHub Repository: https://github.com/mayank-k-dev/TableMate
