@@ -87,3 +87,9 @@ desktop.ini
 *.swp
 *.swo
 *~
+
+# Vercel CLI local state
+.vercel/
+**/.vercel/
+.env.local
+**/.env.local

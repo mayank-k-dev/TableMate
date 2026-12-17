@@ -1,0 +1,7 @@
+target/
+.git/
+restaurant-backend/
+*.log
+**/application-local.properties
+.env
+.env.*
