@@ -1,9 +1,18 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { MenuCategory,MenuItem,DiningTable,Customer,Reservation } from '../models/models';
+import { environment } from '../../environments/environment';
+import {
+  MenuCategory,
+  MenuItem,
+  DiningTable,
+  Customer,
+  Reservation,
+  DashboardSummary,
+  ReservationAnalytics
+} from '../models/models';
 @Injectable({providedIn:'root'}) export class ApiService {
- private http=inject(HttpClient); private base='http://localhost:8080/api';
+ private http=inject(HttpClient); private base=environment.apiBaseUrl;
  list<T>(path:string):Observable<T[]>{return this.http.get<T[]>(`${this.base}/${path}`)}
  get<T>(path:string,id:number):Observable<T>{return this.http.get<T>(`${this.base}/${path}/${id}`)}
  create<T>(path:string,value:unknown):Observable<T>{return this.http.post<T>(`${this.base}/${path}`,value)}
@@ -13,5 +22,10 @@ import { MenuCategory,MenuItem,DiningTable,Customer,Reservation } from '../model
  availability(date:string,startTime:string,endTime:string,guestCount:number){const params=new HttpParams().set('date',date).set('startTime',startTime).set('endTime',endTime).set('guestCount',guestCount);return this.http.get<DiningTable[]>(`${this.base}/reservations/availability`,{params})}
  createReservation(value:Reservation){return this.http.post<Reservation>(`${this.base}/reservations`,value)}
  changeReservationStatus(id:number,status:string){return this.http.patch<Reservation>(`${this.base}/reservations/${id}/status`,null,{params:{status}})}
- summary(){return this.http.get<any>(`${this.base}/dashboard/summary`)}
+ summary():Observable<DashboardSummary>{return this.http.get<DashboardSummary>(`${this.base}/dashboard/summary`)}
+ analytics(range='ALL',startDate?:string,endDate?:string):Observable<ReservationAnalytics>{
+  let params=new HttpParams().set('range',range);
+  if(startDate&&endDate){params=params.set('startDate',startDate).set('endDate',endDate)}
+  return this.http.get<ReservationAnalytics>(`${this.base}/dashboard/analytics`,{params});
+ }
 }
